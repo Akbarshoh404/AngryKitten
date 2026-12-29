@@ -1,25 +1,32 @@
 ---
-/** CTA — Figma 9:257: "Have an idea? Let's pounce." on tangerine, with the testimonial (placeholder until real). */
+/** CTA — Figma 9:257: "Have an idea? Let's pounce." on tangerine, with the testimonial (hidden until real). */
 import Button from '../../ui/Button.astro';
 import Testimonial from '../../cards/Testimonial.astro';
 import site from '../../../content/site.json';
 import { siteText } from '../../../lib/site';
 import { ctaHref } from '../../../config/nav';
-import { fill, getDict, localizePath, type Locale } from '../../../i18n/utils';
+import { fillFact, isDraft } from '../../../lib/draft';
+import { getDict, localizePath, type Locale } from '../../../i18n/utils';
 
 type Props = { locale: Locale };
 const { locale } = Astro.props;
 const d = getDict(locale).home;
+const quote = isDraft(d.testimonial.quote) ? undefined : d.testimonial;
 ---
 
 <section data-theme="tangerine" class="ak-cta" aria-labelledby="cta-title">
-  <div class="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,680px)_minmax(0,520px)] lg:justify-between lg:gap-20">
+  <div
+    class:list={[
+      'container-page grid grid-cols-1 items-center gap-12',
+      quote && 'lg:grid-cols-[minmax(0,680px)_minmax(0,520px)] lg:justify-between lg:gap-20',
+    ]}
+  >
     <div class="flex flex-col gap-7">
       <h2 id="cta-title" class="ak-cta__title">
         <span>{d.cta.line1}</span>
         <span>{d.cta.line2}</span>
       </h2>
-      <p class="text-body-l">{fill(d.cta.body, { replyTime: siteText(locale).replyTime })}</p>
+      <p class="text-body-l">{fillFact(d.cta.body, 'replyTime', siteText(locale).replyTime)}</p>
       <div class="flex flex-wrap gap-3">
         <Button href={localizePath(ctaHref, locale)}>{d.cta.primary}</Button>
         <Button href={`mailto:${site.email}`} variant="light" arrow={false} class="ak-cta__email">
@@ -27,13 +34,9 @@ const d = getDict(locale).home;
         </Button>
       </div>
     </div>
-    <Testimonial
-      placeholder
-      quote={d.testimonial.quote}
-      name={d.testimonial.name}
-      jobTitle={d.testimonial.role}
-      class="ak-cta__quote"
-    />
+    {quote && (
+      <Testimonial quote={quote.quote} name={quote.name} jobTitle={quote.role} class="ak-cta__quote" />
+    )}
   </div>
 </section>
 

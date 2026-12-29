@@ -6,9 +6,10 @@ import Button from '../../components/ui/Button.astro';
 import ChatHero from '../../components/islands/ChatHero';
 import ContactFormIsland from '../../components/sections/ContactFormIsland.astro';
 import site from '../../content/site.json';
+import { fillFact, isDraft } from '../../lib/draft';
 import { siteText } from '../../lib/site';
 import { highlight } from '../../lib/text';
-import { fill, getDict, localeStaticPaths, type Locale } from '../../i18n/utils';
+import { getDict, localeStaticPaths, type Locale } from '../../i18n/utils';
 import mark from '../../assets/brand/mark.png';
 import sticker from '../../assets/brand/sticker.png';
 
@@ -18,10 +19,9 @@ const { locale } = Astro.props;
 const d = getDict(locale).contactPage;
 const avatar = (await getImage({ src: mark, width: 72, format: 'webp' })).src;
 const stickerSrc = (await getImage({ src: sticker, width: 208, format: 'webp' })).src;
-const placeholder = (v: string) => v.startsWith('[');
 const tg =
   site.telegram.url ||
-  (placeholder(site.telegram.handle) ? undefined : `https://t.me/${site.telegram.handle.replace('@', '')}`);
+  (isDraft(site.telegram.handle) ? undefined : `https://t.me/${site.telegram.handle.replace('@', '')}`);
 
 const details: { label: string; value: string; href?: string }[] = [
   { label: d.details.email, value: site.email, href: `mailto:${site.email}` },
@@ -29,18 +29,18 @@ const details: { label: string; value: string; href?: string }[] = [
   {
     label: d.details.phone,
     value: site.phone,
-    href: placeholder(site.phone) ? undefined : `tel:${site.phone.replace(/[^\d+]/g, '')}`,
+    href: isDraft(site.phone) ? undefined : `tel:${site.phone.replace(/[^\d+]/g, '')}`,
   },
   { label: d.details.studio, value: siteText(locale).address },
   { label: d.details.languages, value: d.details.languagesValue },
-  { label: d.details.reply, value: fill(d.details.replyValue, { replyTime: siteText(locale).replyTime }) },
-];
+  { label: d.details.reply, value: fillFact(d.details.replyValue, 'replyTime', siteText(locale).replyTime) },
+].filter((row) => row.value && !isDraft(row.value));
 ---
 
 <PageLayout
   locale={locale}
   title={d.meta.title}
-  description={fill(d.meta.description, { replyTime: siteText(locale).replyTime })}
+  description={fillFact(d.meta.description, 'replyTime', siteText(locale).replyTime)}
   ogImage="/og/contact.png"
   theme="tangerine"
 >
@@ -73,7 +73,7 @@ const details: { label: string; value: string; href?: string }[] = [
       </div>
       <ChatHero
         client:visible
-        labels={{ ...d.chat, status: fill(d.chat.status, { replyTime: siteText(locale).replyTime }) }}
+        labels={{ ...d.chat, status: fillFact(d.chat.status, 'replyTime', siteText(locale).replyTime) }}
         avatar={avatar}
         sticker={stickerSrc}
         formId="start"

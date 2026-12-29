@@ -5,7 +5,8 @@ import Button from '../../ui/Button.astro';
 import ContactMethods from '../ContactMethods.astro';
 import ContactFormIsland from '../ContactFormIsland.astro';
 import { siteText } from '../../../lib/site';
-import { fill, getDict, localizePath, type Locale } from '../../../i18n/utils';
+import { fillFact } from '../../../lib/draft';
+import { getDict, localizePath, type Locale } from '../../../i18n/utils';
 
 type Props = { locale: Locale };
 const { locale } = Astro.props;
@@ -19,7 +20,7 @@ const d = getDict(locale).home.contact;
         id="contact-title"
         eyebrow={d.eyebrow}
         title={d.title}
-        body={fill(d.body, { replyTime: siteText(locale).replyTime })}
+        body={fillFact(d.body, 'replyTime', siteText(locale).replyTime)}
       />
       <ContactMethods locale={locale} />
       <Button href={localizePath('/contact#start', locale)} variant="accent" block class="md:hidden">

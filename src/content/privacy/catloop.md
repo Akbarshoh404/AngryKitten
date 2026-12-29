@@ -53,8 +53,6 @@ Perfect for quick gaming sessions anytime, anywhere.
 
 **Privacy Policy for CatLoop**
 
-Effective Date: [Add Date]
-
 CatLoop (“we”, “our”, or “us”) respects your privacy. This Privacy Policy explains how we handle user data.
 
 ## 1. Information We Collect

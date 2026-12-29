@@ -13,6 +13,7 @@ import { siteText } from '../../lib/site';
 import manifest from '../../generated/press-manifest.json';
 import { getApps } from '../../lib/content';
 import { appAssets } from '../../lib/appAssets';
+import { fillFact, isDraft } from '../../lib/draft';
 import { highlight } from '../../lib/text';
 import { fill, getDict, localeStaticPaths, useTranslations, type Locale } from '../../i18n/utils';
 import mark from '../../assets/brand/mark.png';
@@ -29,10 +30,12 @@ const coming = apps.filter((a) => a.data.status === 'coming');
 const mb = (bytes: number) =>
   bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
 const updated = formatMonth(manifest.generated, locale);
-const facts = d.facts.map((f) => ({
-  label: f.label,
-  value: fill(f.value, { live: live.length, coming: coming.length, email: site.email }),
-}));
+const facts = d.facts
+  .filter((f) => !isDraft(f.value))
+  .map((f) => ({
+    label: f.label,
+    value: fill(f.value, { live: live.length, coming: coming.length, email: site.email }),
+  }));
 const shots = live.reduce((n, a) => n + appAssets(a.id).screenshots.length, 0);
 const toneBg: Record<string, string> = {
   paper: 'var(--color-paper)',
@@ -42,10 +45,9 @@ const toneBg: Record<string, string> = {
 };
 const appZipSize: Record<string, number> = manifest.apps;
 const svgOf = (card: object) => (card as { svg?: string }).svg;
-const isPlaceholder = (v: string) => v.startsWith('[');
 const tg =
   site.telegram.url ||
-  (isPlaceholder(site.telegram.handle) ? undefined : `https://t.me/${site.telegram.handle.replace('@', '')}`);
+  (isDraft(site.telegram.handle) ? undefined : `https://t.me/${site.telegram.handle.replace('@', '')}`);
 ---
 
 <PageLayout
@@ -269,7 +271,7 @@ const tg =
           <h2 id="press-contact-title" class="text-h2">
             {d.contactTitle}
           </h2>
-          <p class="text-body-m">{fill(d.contactBody, { pressReply: siteText(locale).pressReplyTime })}</p>
+          <p class="text-body-m">{fillFact(d.contactBody, 'pressReply', siteText(locale).pressReplyTime)}</p>
         </div>
         <ul class="flex flex-col gap-4">
           <li>
@@ -280,14 +282,16 @@ const tg =
               href={`mailto:${site.email}`}
             />
           </li>
-          <li>
-            <ContactMethod
-              kind="telegram"
-              label={t('contactMethods.telegram')}
-              value={site.telegram.handle}
-              href={tg}
-            />
-          </li>
+          {!isDraft(site.telegram.handle) && (
+            <li>
+              <ContactMethod
+                kind="telegram"
+                label={t('contactMethods.telegram')}
+                value={site.telegram.handle}
+                href={tg}
+              />
+            </li>
+          )}
         </ul>
       </div>
     </div>

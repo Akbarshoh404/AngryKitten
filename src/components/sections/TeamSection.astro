@@ -4,6 +4,7 @@ import SectionHeader from '../ui/SectionHeader.astro';
 import Button from '../ui/Button.astro';
 import TeamCard from '../cards/TeamCard.astro';
 import { getTeam, localized } from '../../lib/content';
+import { isDraft } from '../../lib/draft';
 import { localizePath, type Locale } from '../../i18n/utils';
 
 type Props = {
@@ -16,38 +17,40 @@ type Props = {
   tone?: 'sunken' | 'base';
 };
 const { locale, eyebrow, title, body, linkLabel, tone = 'sunken' } = Astro.props;
-const team = await getTeam();
+const team = (await getTeam()).filter((m) => !isDraft(m.data.name));
 ---
 
-<section class:list={['section-y', tone === 'sunken' && 'bg-sunken']} aria-labelledby="team-title">
-  <div class="container-page flex flex-col gap-14">
-    <SectionHeader id="team-title" eyebrow={eyebrow} title={title} body={body}>
-      {linkLabel && (
-        <Button slot="action" href={localizePath('/studio', locale)} variant="secondary" size="M">
-          {linkLabel}
-        </Button>
-      )}
-    </SectionHeader>
-    <ul class="ak-team-list">
-      {team.map((m) => {
-        const text = localized(m.data.text, locale);
-        return (
-          <li>
-            <TeamCard
-              name={m.data.name}
-              jobTitle={text.jobTitle}
-              badge={text.badge}
-              photo={m.data.photo}
-              telegram={m.data.telegram}
-              linkedin={m.data.linkedin}
-              class="h-full"
-            />
-          </li>
-        );
-      })}
-    </ul>
-  </div>
-</section>
+{team.length > 0 && (
+  <section class:list={['section-y', tone === 'sunken' && 'bg-sunken']} aria-labelledby="team-title">
+    <div class="container-page flex flex-col gap-14">
+      <SectionHeader id="team-title" eyebrow={eyebrow} title={title} body={body}>
+        {linkLabel && (
+          <Button slot="action" href={localizePath('/studio', locale)} variant="secondary" size="M">
+            {linkLabel}
+          </Button>
+        )}
+      </SectionHeader>
+      <ul class="ak-team-list">
+        {team.map((m) => {
+          const text = localized(m.data.text, locale);
+          return (
+            <li>
+              <TeamCard
+                name={m.data.name}
+                jobTitle={text.jobTitle}
+                badge={text.badge}
+                photo={m.data.photo}
+                telegram={m.data.telegram}
+                linkedin={m.data.linkedin}
+                class="h-full"
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
 
 <style>
   @layer components {

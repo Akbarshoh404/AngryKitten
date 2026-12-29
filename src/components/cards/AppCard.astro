@@ -4,6 +4,7 @@ import ProjectCard from './ProjectCard.astro';
 import ComingSoonCard from './ComingSoonCard.astro';
 import { appAssets } from '../../lib/appAssets';
 import { localized, type App } from '../../lib/content';
+import { isDraft } from '../../lib/draft';
 import { localizePath, useTranslations, type Locale } from '../../i18n/utils';
 
 type Props = { app: App; locale: Locale; cta?: 'auto' | 'view'; headingLevel?: 'h2' | 'h3'; class?: string };
@@ -21,7 +22,7 @@ const ctaLabel =
 
 {app.data.status === 'coming' || !assets.icon || !assets.banner ? (
   <ComingSoonCard
-    name={app.data.name}
+    name={isDraft(app.data.name) ? undefined : app.data.name}
     tag={t('common.comingSoon')}
     body={text.oneLiner}
     headingLevel={headingLevel}

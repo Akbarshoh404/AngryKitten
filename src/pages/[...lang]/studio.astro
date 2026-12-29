@@ -7,6 +7,7 @@ import Stat from '../../components/ui/Stat.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 import TeamSection from '../../components/sections/TeamSection.astro';
 import { getApps } from '../../lib/content';
+import { isDraft } from '../../lib/draft';
 import { highlight } from '../../lib/text';
 import { fill, getDict, localeStaticPaths, localizePath, type Locale } from '../../i18n/utils';
 import sticker from '../../assets/brand/sticker.png';
@@ -89,9 +90,11 @@ const stats = [
     <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[420px_minmax(0,780px)] lg:justify-between">
       <SectionHeader id="story-title" eyebrow={d.story.eyebrow} title={d.story.title} />
       <div class="flex flex-col gap-6">
-        {d.story.paragraphs.map((p, i) => (
-          <p class:list={['text-body-l', i > 0 && 'text-fg-2']}>{p}</p>
-        ))}
+        {d.story.paragraphs
+          .filter((p) => !isDraft(p))
+          .map((p, i) => (
+            <p class:list={['text-body-l', i > 0 && 'text-fg-2']}>{p}</p>
+          ))}
       </div>
     </div>
   </section>

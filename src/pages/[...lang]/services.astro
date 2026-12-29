@@ -11,6 +11,7 @@ import { getFaqs, getServices, localized } from '../../lib/content';
 import { appAssets } from '../../lib/appAssets';
 import { highlight } from '../../lib/text';
 import { ctaHref } from '../../config/nav';
+import { isDraft } from '../../lib/draft';
 import { getDict, localeStaticPaths, localizePath, type Locale } from '../../i18n/utils';
 
 export const getStaticPaths = localeStaticPaths;
@@ -18,7 +19,8 @@ type Props = { locale: Locale };
 const { locale } = Astro.props;
 const d = getDict(locale).servicesPage;
 const services = await getServices();
-const faqs = await getFaqs();
+// One lonely question is not a FAQ: the section shows from two real answers on.
+const faqs = (await getFaqs()).filter((f) => !isDraft(localized(f.data.text, locale).answer));
 const slugify = (s: string) =>
   s
     .toLowerCase()
@@ -153,7 +155,7 @@ const rows = await Promise.all(
             <p class="text-eyebrow">{w.tag}</p>
             <h3 class="text-h2">{w.title}</h3>
             <p class="text-body-m">{w.body}</p>
-            <p class="text-meta mt-auto">{w.price}</p>
+            {!isDraft(w.price) && <p class="text-meta mt-auto">{w.price}</p>}
           </li>
         ))}
       </ul>
@@ -161,25 +163,27 @@ const rows = await Promise.all(
   </section>
 
   <!-- FAQ -->
-  <section class="section-y" aria-labelledby="faq-title">
-    <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[420px_minmax(0,780px)] lg:justify-between">
-      <SectionHeader id="faq-title" eyebrow={d.faq.eyebrow} title={d.faq.title} />
-      <div class="ak-faq">
-        {faqs.map((f, i) => {
-          const text = localized(f.data.text, locale);
-          return (
-            <details class="ak-faq__item" open={i === 0} name="faq">
-              <summary class="ak-faq__q text-h4">
-                <span>{text.question}</span>
-                <span class="ak-faq__icon" aria-hidden="true" />
-              </summary>
-              <p class="text-body-m text-fg-2 pb-6">{text.answer}</p>
-            </details>
-          );
-        })}
+  {faqs.length > 1 && (
+    <section class="section-y" aria-labelledby="faq-title">
+      <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[420px_minmax(0,780px)] lg:justify-between">
+        <SectionHeader id="faq-title" eyebrow={d.faq.eyebrow} title={d.faq.title} />
+        <div class="ak-faq">
+          {faqs.map((f, i) => {
+            const text = localized(f.data.text, locale);
+            return (
+              <details class="ak-faq__item" open={i === 0} name="faq">
+                <summary class="ak-faq__q text-h4">
+                  <span>{text.question}</span>
+                  <span class="ak-faq__icon" aria-hidden="true" />
+                </summary>
+                <p class="text-body-m text-fg-2 pb-6">{text.answer}</p>
+              </details>
+            );
+          })}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 </PageLayout>
 
 <style>

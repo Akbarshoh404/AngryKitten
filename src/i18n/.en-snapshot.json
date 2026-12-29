@@ -395,7 +395,7 @@
       "title": "Why the kitten is **angry.**",
       "paragraphs": [
         "[Founder story placeholder] How AngryKitten started, who started it and why. Two or three short paragraphs, written in your own voice.",
-        "A suggestion for the angle: we got tired of apps that are slow, nosy and full of ads. So we started making the ones we wanted to use ourselves: offline-first, private by default and polished down to the haptics. That's the kitten's temper, and it's what we bring to every client project."
+        "We got tired of apps that are slow, nosy and full of ads. So we started making the ones we wanted to use ourselves: offline-first, private by default and polished down to the haptics. That's the kitten's temper, and it's what we bring to every client project."
       ]
     },
     "team": {
@@ -429,7 +429,7 @@
   "contactPage": {
     "meta": {
       "title": "Contact · Start a project with AngryKitten",
-      "description": "Tell us about your app, game or website. A few sentences is plenty; we reply within [two working days]."
+      "description": "Tell us about your app, game or website. A few sentences is plenty; we reply within {replyTime}."
     },
     "eyebrow": "Contact",
     "title": "Let's build something **people keep.**",

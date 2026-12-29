@@ -68,6 +68,7 @@ const coming = apps.filter((a) => a.data.status === 'coming');
       padding-block: 40px;
     }
     .ak-shelf__viewport {
+      position: relative; /* keeps the hidden labels inside, or they widen the page */
       overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     }

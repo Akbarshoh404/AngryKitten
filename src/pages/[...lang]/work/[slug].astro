@@ -15,6 +15,7 @@ import Testimonial from '../../../components/cards/Testimonial.astro';
 import PhoneCarousel from '../../../components/ui/PhoneCarousel.astro';
 import { getApps, localized, playUrl, type App } from '../../../lib/content';
 import { appAssets } from '../../../lib/appAssets';
+import { isDraft, withoutNote } from '../../../lib/draft';
 import { highlight } from '../../../lib/text';
 import {
   fill,
@@ -74,12 +75,14 @@ const facts = [
   { label: cs.facts.status, value: t('common.liveOnPlay') },
 ].filter((f): f is { label: string; value: string } => Boolean(f?.value));
 
-const stats = study?.stats ?? [
+const allStats = study?.stats ?? [
   { value: app.data.outcome.installs, label: cs.statLabels.installs },
   { value: app.data.outcome.rating, label: cs.statLabels.rating },
   { value: app.data.outcome.languages, label: cs.statLabels.languages },
   { value: app.data.outcome.timeline, label: cs.statLabels.timeline },
 ];
+const stats = allStats.filter((s) => !isDraft(s.value));
+const quote = isDraft(d.home.testimonial.quote) ? undefined : d.home.testimonial;
 const theme = app.data.themeColor;
 
 // Structured data for search engines (no ratings: we only publish real numbers).
@@ -207,7 +210,7 @@ const appSchema = {
       </div>
       <div class="flex flex-col gap-6">
         {study ? (
-          study.goal.map((p, i) => <p class:list={['text-body-l', i > 0 && 'text-fg-2']}>{p}</p>)
+          study.goal.map((p, i) => <p class:list={['text-body-l', i > 0 && 'text-fg-2']}>{withoutNote(p)}</p>)
         ) : (
           <>
             <p class="text-body-l">{text.description}</p>
@@ -267,22 +270,18 @@ const appSchema = {
           <p class="text-eyebrow text-fg-accent">{cs.outcomeLabel}</p>
           <h2 id="cs-outcome" class="text-h1" set:html={highlight(study?.outcomeTitle ?? cs.outcomeTitle)} />
         </div>
-        <p class="text-body-m text-fg-2 max-w-sm">{cs.statsNote}</p>
       </div>
-      <ul class="grid grid-cols-2 gap-8 lg:grid-cols-4">
-        {stats.map((s) => (
-          <li>
-            <Stat value={s.value} label={s.label} />
-          </li>
-        ))}
-      </ul>
-      {app.data.hasCaseStudy && (
-        <Testimonial
-          placeholder
-          quote={d.home.testimonial.quote}
-          name={d.home.testimonial.name}
-          jobTitle={d.home.testimonial.role}
-        />
+      {stats.length > 0 && (
+        <ul class="grid grid-cols-2 gap-8 lg:grid-cols-4">
+          {stats.map((s) => (
+            <li>
+              <Stat value={s.value} label={s.label} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {app.data.hasCaseStudy && quote && (
+        <Testimonial quote={quote.quote} name={quote.name} jobTitle={quote.role} />
       )}
       {app.data.privacySource && (
         <p class="text-meta">

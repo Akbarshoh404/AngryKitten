@@ -7,6 +7,7 @@
  */
 import { MotionConfig, motion, useAnimate } from 'motion/react';
 import { useEffect, useId, useRef, useState, type SyntheticEvent } from 'react';
+import { fillFact, isDraft } from '../../lib/draft';
 
 type Labels = {
   quickTitle: string;
@@ -75,6 +76,7 @@ export default function ContactForm({
   successImage,
 }: Props) {
   const uid = useId();
+  const budgets = Object.keys(labels.budgets).filter((b) => !isDraft(labels.budgets[b] ?? ''));
   const id = (name: string) => `${uid}-${name}`;
   const types = variant === 'quick' ? QUICK_TYPES : FULL_TYPES;
 
@@ -226,7 +228,7 @@ export default function ContactForm({
           <h3 ref={successRef} tabIndex={-1} className="text-h2">
             {labels.successTitle}
           </h3>
-          <p className="text-body-m text-fg-2">{labels.successBody.replace('{replyTime}', replyTime)}</p>
+          <p className="text-body-m text-fg-2">{fillFact(labels.successBody, 'replyTime', replyTime)}</p>
           <button type="button" className="ak-btn ak-btn--secondary ak-btn--M" onClick={reset}>
             <span>{labels.sendAnother}</span>
           </button>
@@ -318,12 +320,12 @@ export default function ContactForm({
           </div>
         </fieldset>
 
-        {variant === 'full' && (
+        {variant === 'full' && budgets.length > 1 && (
           <fieldset className="ak-form__group">
             <legend className="ak-field__label">{labels.budgetLabel}</legend>
             {/* Native radios styled as chips: one tab stop, arrow keys, announced as a group. */}
             <div className="ak-form__chips">
-              {Object.keys(labels.budgets).map((b) => (
+              {budgets.map((b) => (
                 <label key={b} className="ak-chip ak-chip--radio">
                   <input
                     type="radio"

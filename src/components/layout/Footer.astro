@@ -12,7 +12,7 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 
 type Link = { key: I18nKey; href: string; external?: boolean };
-const columns: { title: I18nKey; links: Link[] }[] = [
+const allColumns: { title: I18nKey; links: Link[] }[] = [
   { title: 'footer.studio', links: mainNav },
   {
     title: 'footer.apps',
@@ -31,6 +31,9 @@ const columns: { title: I18nKey; links: Link[] }[] = [
     ],
   },
 ];
+const columns = allColumns
+  .map((col) => ({ ...col, links: col.links.filter((link) => link.href) }))
+  .filter((col) => col.links.length > 0);
 const year = new Date().getFullYear();
 ---
 
@@ -53,20 +56,14 @@ const year = new Date().getFullYear();
             <ul>
               {col.links.map((link) => (
                 <li>
-                  {link.href ? (
-                    <a
-                      class="text-label-l"
-                      href={link.external ? link.href : localizePath(link.href, locale)}
-                      {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    >
-                      {t(link.key)}
-                      {link.external && <span class="sr-only"> ({t('a11y.opensInNewTab')})</span>}
-                    </a>
-                  ) : (
-                    <span class="text-label-l ak-footer__pending" title={t('a11y.linkSoon')}>
-                      {t(link.key)}
-                    </span>
-                  )}
+                  <a
+                    class="text-label-l"
+                    href={link.external ? link.href : localizePath(link.href, locale)}
+                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    {t(link.key)}
+                    {link.external && <span class="sr-only"> ({t('a11y.opensInNewTab')})</span>}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -146,8 +143,7 @@ const year = new Date().getFullYear();
       flex-direction: column;
       gap: 12px;
     }
-    .ak-footer__col a,
-    .ak-footer__pending {
+    .ak-footer__col a {
       color: var(--text-primary);
       text-decoration: none;
       /* Long Russian/Uzbek words ("конфиденциальности") hyphenate instead of overflowing. */
@@ -159,9 +155,6 @@ const year = new Date().getFullYear();
       .ak-footer__col a:hover {
         color: var(--text-accent);
       }
-    }
-    .ak-footer__pending {
-      opacity: 0.6;
     }
     .ak-footer__bottom {
       display: flex;

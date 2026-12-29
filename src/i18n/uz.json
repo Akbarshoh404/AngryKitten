@@ -396,7 +396,7 @@
       "title": "Mushukcha nega **jahldor.**",
       "paragraphs": [
         "[Asoschi hikoyasi uchun joy] AngryKitten qanday boshlangani, kim va nima uchun boshlagani. Oʻz uslubingizda yozilgan ikki-uchta qisqa xatboshi.",
-        "Yondashuv boʻyicha taklif: sekin, suqilib kiruvchi va reklamaga toʻla ilovalardan charchadik. Shuning uchun oʻzimiz foydalanmoqchi boʻlgan ilovalarni yarata boshladik: internetsiz ishlaydigan, sukut boʻyicha maxfiy va vibratsiyasigacha sayqallangan. Mushukchaning feʼli shunaqa, va biz buni har bir mijoz loyihasiga olib kiramiz."
+        "Sekin, suqilib kiruvchi va reklamaga toʻla ilovalardan charchadik. Shuning uchun oʻzimiz foydalanmoqchi boʻlgan ilovalarni yarata boshladik: internetsiz ishlaydigan, sukut boʻyicha maxfiy va vibratsiyasigacha sayqallangan. Mushukchaning feʼli shunaqa, va biz buni har bir mijoz loyihasiga olib kiramiz."
       ]
     },
     "team": {
@@ -430,7 +430,7 @@
   "contactPage": {
     "meta": {
       "title": "Aloqa · AngryKitten bilan loyiha boshlang",
-      "description": "Ilovangiz, oʻyiningiz yoki veb-saytingiz haqida aytib bering. Bir necha jumla kifoya; [ikki ish kuni] ichida javob beramiz."
+      "description": "Ilovangiz, oʻyiningiz yoki veb-saytingiz haqida aytib bering. Bir necha jumla kifoya; {replyTime} ichida javob beramiz."
     },
     "eyebrow": "Aloqa",
     "title": "Odamlar **oʻchirmaydigan** narsa yarataylik.",

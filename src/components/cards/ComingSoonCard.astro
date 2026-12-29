@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Tag from '../ui/Tag.astro';
 import mark from '../../assets/brand/mark.png';
 
-type Props = { name: string; tag: string; body: string; headingLevel?: 'h2' | 'h3'; class?: string };
+type Props = { name?: string; tag: string; body: string; headingLevel?: 'h2' | 'h3'; class?: string };
 const { name, tag, body, headingLevel: Heading = 'h3', class: className } = Astro.props;
 ---
 
@@ -13,10 +13,12 @@ const { name, tag, body, headingLevel: Heading = 'h3', class: className } = Astr
     <Image src={mark} alt="" width={96} height={96} densities={[1, 2]} />
   </div>
   <div class="ak-soon__body">
-    <Tag kind="soon" class="self-start">
-      {tag}
-    </Tag>
-    <Heading class="ak-soon__name">{name}</Heading>
+    {name && (
+      <Tag kind="soon" class="self-start">
+        {tag}
+      </Tag>
+    )}
+    <Heading class="ak-soon__name">{name ?? tag}</Heading>
     <p class="text-body-s text-fg-2">{body}</p>
   </div>
 </article>
