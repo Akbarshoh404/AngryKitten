@@ -6,7 +6,7 @@ import Button from '../../ui/Button.astro';
 import Tag from '../../ui/Tag.astro';
 import Phone from '../../ui/Phone.astro';
 import AppCard from '../../cards/AppCard.astro';
-import { getApps, localized, playUrl } from '../../../lib/content';
+import { getApps, isBuilt, localized, playUrl, statusKey } from '../../../lib/content';
 import { appAssets } from '../../../lib/appAssets';
 import { fill, getDict, localizePath, useTranslations, type Locale } from '../../../i18n/utils';
 
@@ -15,7 +15,7 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const d = getDict(locale).home.work;
 const apps = await getApps();
-const featured = apps.filter((a) => a.data.featured && a.data.status === 'live');
+const featured = apps.filter((a) => a.data.featured && isBuilt(a));
 const [hero, ...rest] = featured;
 const heroText = hero ? localized(hero.data.text, locale) : undefined;
 const heroAssets = hero ? appAssets(hero.id) : undefined;
@@ -80,7 +80,7 @@ const heroAssets = hero ? appAssets(hero.id) : undefined;
           <p class="text-body-l text-fg-2">{heroText.description}</p>
           <dl class="ak-feature__facts">
             <dt class="text-eyebrow text-fg-2">{t('common.platform')}</dt>
-            <dd class="text-label-m">{t('common.android')}</dd>
+            <dd class="text-label-m">{hero.data.platform}</dd>
             {heroText.built && (
               <>
                 <dt class="text-eyebrow text-fg-2">{t('common.built')}</dt>
@@ -88,7 +88,7 @@ const heroAssets = hero ? appAssets(hero.id) : undefined;
               </>
             )}
             <dt class="text-eyebrow text-fg-2">{t('common.status')}</dt>
-            <dd class="text-label-m">{t('common.liveOnPlay')}</dd>
+            <dd class="text-label-m">{t(statusKey(hero))}</dd>
           </dl>
           <div class="mt-auto flex flex-wrap items-center gap-3 pt-2">
             <Button href={localizePath(`/work/${hero.id}`, locale)} size="M">

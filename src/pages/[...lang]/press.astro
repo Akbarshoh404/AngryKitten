@@ -11,7 +11,7 @@ import site from '../../content/site.json';
 import { formatMonth } from '../../lib/date';
 import { siteText } from '../../lib/site';
 import manifest from '../../generated/press-manifest.json';
-import { getApps } from '../../lib/content';
+import { getApps, isBuilt, isOnPlay } from '../../lib/content';
 import { appAssets } from '../../lib/appAssets';
 import { fillFact, isDraft } from '../../lib/draft';
 import { highlight } from '../../lib/text';
@@ -24,8 +24,8 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const d = getDict(locale).press;
 const apps = await getApps();
-const live = apps.filter((a) => a.data.status === 'live');
-const coming = apps.filter((a) => a.data.status === 'coming');
+const built = apps.filter(isBuilt);
+const onPlay = apps.filter(isOnPlay).length;
 
 const mb = (bytes: number) =>
   bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
@@ -34,9 +34,9 @@ const facts = d.facts
   .filter((f) => !isDraft(f.value))
   .map((f) => ({
     label: f.label,
-    value: fill(f.value, { live: live.length, coming: coming.length, email: site.email }),
+    value: fill(f.value, { live: onPlay, more: apps.length - onPlay, email: site.email }),
   }));
-const shots = live.reduce((n, a) => n + appAssets(a.id).screenshots.length, 0);
+const shots = built.reduce((n, a) => n + appAssets(a.id).screenshots.length, 0);
 const toneBg: Record<string, string> = {
   paper: 'var(--color-paper)',
   ink: 'var(--color-ink)',
@@ -87,9 +87,9 @@ const tg =
           </div>
         </div>
         <div class="ak-pr-stack__card is-apps">
-          <p class="text-eyebrow">{fill(d.art.apps, { icons: live.length, shots })}</p>
+          <p class="text-eyebrow">{fill(d.art.apps, { icons: built.length, shots })}</p>
           <div class="grid grid-cols-4 gap-2">
-            {live.slice(0, 8).map((a) => {
+            {built.slice(0, 8).map((a) => {
               const icon = appAssets(a.id).icon;
               return icon ? <Image src={icon} alt="" width={52} height={52} densities={[1, 2]} /> : null;
             })}
@@ -237,7 +237,7 @@ const tg =
         </Button>
       </SectionHeader>
       <ul class="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-6">
-        {live.map((app) => {
+        {built.map((app) => {
           const icon = appAssets(app.id).icon;
           const size = appZipSize[app.id];
           return (

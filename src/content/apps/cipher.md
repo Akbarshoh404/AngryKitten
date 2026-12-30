@@ -3,7 +3,7 @@ name: 'Cipher'
 type: game
 genre: party
 status: live
-order: 4
+order: 7
 featured: true
 mood: play
 hasCaseStudy: false

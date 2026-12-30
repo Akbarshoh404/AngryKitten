@@ -57,7 +57,8 @@ const apps = defineCollection({
     .object({
       name: z.string(),
       type: z.enum(['game', 'app']),
-      status: z.enum(['live', 'coming']).default('live'),
+      /** live = on Google Play · finished = built, not published yet · coming = announced only. */
+      status: z.enum(['live', 'finished', 'coming']).default('live'),
       /** Display order on Work (lower first). */
       order: z.number(),
       /** Show in "Selected work" on Home (the first one by order gets the big card). */
@@ -77,6 +78,8 @@ const apps = defineCollection({
       hasCaseStudy: z.boolean().default(false),
       /** Google Play package id; the store URL is built from it. */
       packageId: z.string().optional(),
+      /** What it runs on, shown in the project facts ("Android · iOS"). */
+      platform: z.string().default('Android'),
       /** Google Play category as listed on the store. */
       playCategory: z.string().optional(),
       /** Languages stated on the store listing (ISO codes). Leave empty if unknown. */
@@ -100,7 +103,7 @@ const apps = defineCollection({
       /** Where the privacy policy was originally published (before /privacy/<slug>). */
       privacySource: z.url().optional(),
     })
-    .refine((a) => a.status === 'coming' || Boolean(a.packageId), {
+    .refine((a) => a.status !== 'live' || Boolean(a.packageId), {
       message: 'Live apps need a packageId',
     }),
 });
@@ -125,12 +128,16 @@ const team = defineCollection({
   schema: ({ image }) =>
     z.object({
       order: z.number(),
-      name: z.string(),
-      /** Optional portrait, 4:5. Path relative to the YAML file. */
+      /** Which of the brand kitten's coats stands for this person (src/assets/team/). */
+      coat: image(),
+      /** Colour behind the kitten. */
+      tone: z.enum(['gold', 'night', 'mint', 'tabby', 'peach', 'rose']),
+      /** Optional portrait, 9:8; it replaces the kitten. Path relative to the YAML file. */
       photo: image().optional(),
+      founder: z.boolean().default(false),
       telegram: z.url().optional(),
       linkedin: z.url().optional(),
-      text: locale({ jobTitle: z.string(), badge: z.string().optional() }),
+      text: locale({ name: z.string(), jobTitle: z.string() }),
     }),
 });
 

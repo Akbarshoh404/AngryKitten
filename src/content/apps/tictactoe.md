@@ -3,7 +3,7 @@ name: 'Tic Tac Toe'
 type: game
 genre: party
 status: live
-order: 12
+order: 15
 featured: false
 mood: play
 hasCaseStudy: false

@@ -3,7 +3,7 @@ name: 'MathRow'
 type: game
 genre: puzzle
 status: live
-order: 10
+order: 13
 featured: false
 mood: play
 hasCaseStudy: false

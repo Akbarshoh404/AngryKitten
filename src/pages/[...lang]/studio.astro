@@ -6,7 +6,7 @@ import Button from '../../components/ui/Button.astro';
 import Stat from '../../components/ui/Stat.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 import TeamSection from '../../components/sections/TeamSection.astro';
-import { getApps } from '../../lib/content';
+import { getApps, isBuilt, isOnPlay } from '../../lib/content';
 import { isDraft } from '../../lib/draft';
 import { highlight } from '../../lib/text';
 import { fill, getDict, localeStaticPaths, localizePath, type Locale } from '../../i18n/utils';
@@ -17,22 +17,22 @@ type Props = { locale: Locale };
 const { locale } = Astro.props;
 const d = getDict(locale).studio;
 const apps = await getApps();
-const live = apps.filter((a) => a.data.status === 'live');
-const games = live.filter((a) => a.data.type === 'game');
-const coming = apps.filter((a) => a.data.status === 'coming');
+const built = apps.filter(isBuilt);
+const games = built.filter((a) => a.data.type === 'game');
+const onPlay = apps.filter(isOnPlay).length;
 
 // Orbiting fact bubbles (Figma positions around the 440px circle), each on its own orbit phase.
 const facts = [
-  { text: fill(d.facts.live, { n: live.length }), x: -70, y: 40, r: -8, tone: 'paper' },
+  { text: fill(d.facts.live, { n: built.length }), x: -70, y: 40, r: -8, tone: 'paper' },
   { text: fill(d.facts.games, { n: games.length }), x: 330, y: -10, r: 6, tone: 'gold' },
   { text: d.facts.city, x: 330, y: 370, r: -5, tone: 'mint' },
   { text: d.facts.languages, x: -60, y: 360, r: 7, tone: 'paper' },
 ];
 const stats = [
-  { value: live.length, label: d.stats.live },
+  { value: onPlay, label: d.stats.live },
   { value: games.length, label: d.stats.games },
   { value: 3, label: d.stats.languages },
-  { value: coming.length, label: d.stats.coming },
+  { value: apps.length - onPlay, label: d.stats.more },
 ];
 ---
 
@@ -99,7 +99,7 @@ const stats = [
     </div>
   </section>
 
-  <TeamSection locale={locale} eyebrow={d.team.eyebrow} title={d.team.title} tone="base" />
+  <TeamSection locale={locale} eyebrow={d.team.eyebrow} title={d.team.title} linkLabel={d.team.cta} />
 
   <!-- Values (dark) -->
   <section data-theme="dark" class="section-y" aria-labelledby="values-title">

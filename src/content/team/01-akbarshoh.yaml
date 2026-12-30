@@ -1,0 +1,15 @@
+# Card picture: the photo (9:8). Without it the kitten is shown. Links: telegram, linkedin.
+order: 1
+coat: ../../assets/team/ginger.png
+photo: ../../assets/team/akbarshoh.jpg
+tone: gold
+founder: true
+text:
+  en:
+    name: 'Akbarshoh Ismatov'
+    jobTitle: 'Co-founder'
+  uz:
+    jobTitle: 'Hammuassis'
+  ru:
+    name: 'Акбаршох Исматов'
+    jobTitle: 'Сооснователь'

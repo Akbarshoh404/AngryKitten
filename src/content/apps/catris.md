@@ -3,7 +3,7 @@ name: 'Catris'
 type: game
 genre: arcade
 status: live
-order: 5
+order: 8
 featured: false
 showcase: true
 mood: play

@@ -1,0 +1,13 @@
+# To show a real photo: photo: ../../assets/team/laziza.jpg (9:8). Links: telegram, linkedin.
+order: 4
+coat: ../../assets/team/cream.png
+tone: rose
+text:
+  en:
+    name: 'Laziza Xolmatova'
+    jobTitle: 'Developer'
+  uz:
+    jobTitle: 'Dasturchi'
+  ru:
+    name: 'Лазиза Холматова'
+    jobTitle: 'Разработчик'

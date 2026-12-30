@@ -3,7 +3,7 @@ name: 'UzWordle'
 type: game
 genre: puzzle
 status: live
-order: 11
+order: 14
 featured: false
 mood: play
 hasCaseStudy: false

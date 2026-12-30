@@ -21,8 +21,11 @@ export async function getApps() {
   const apps = await getCollection('apps');
   return apps.sort((a, b) => a.data.order - b.data.order);
 }
-export const liveApps = async () => (await getApps()).filter((a) => a.data.status === 'live');
-export const comingApps = async () => (await getApps()).filter((a) => a.data.status === 'coming');
+/** Has a project page: everything that is built, published or not. */
+export const isBuilt = (app: App) => app.data.status !== 'coming';
+export const isOnPlay = (app: App) => app.data.status === 'live';
+/** Dictionary key (under common) for what a visitor can do with the app today. */
+export const statusKey = (app: App) => (isOnPlay(app) ? 'common.liveOnPlay' : 'common.finished');
 
 export async function getServices() {
   return (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);

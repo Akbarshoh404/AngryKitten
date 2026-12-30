@@ -23,6 +23,7 @@
     "work": "Ishlar",
     "services": "Xizmatlar",
     "studio": "Studiya",
+    "team": "Jamoa",
     "contact": "Aloqa",
     "cta": "Loyiha boshlash"
   },
@@ -62,6 +63,7 @@
     "googlePlay": "Google Play",
     "live": "Faol",
     "liveOnPlay": "Google Playʼda mavjud",
+    "finished": "Tayyor, hali Google Playʼda emas",
     "android": "Android",
     "featured": "Tanlangan",
     "platform": "Platforma",
@@ -91,7 +93,7 @@
         "line1": "Ish bitiradigan",
         "line2": "ilovalar.",
         "body": "Mijozlar uchun Android ilovalarni ilk eskizdan Google Playʼgacha loyihalaymiz, yaratamiz va ishga tushiramiz.",
-        "secondary": "Mijozlar uchun ishlar"
+        "secondary": "Ilovalarimizni koʻring"
       },
       "primary": "Loyiha boshlash",
       "phonesAlt": "{apps} ekranlari",
@@ -99,7 +101,7 @@
     },
     "shelf": {
       "eyebrow": "Mushukcha chiqargan · {total} ta ilova",
-      "meta": "{live} ta faol · {coming} ta tez kunda",
+      "meta": "Google Playʼda {live} ta · yana {more} ta tayyor",
       "label": "Barcha ilovalarimiz"
     },
     "work": {
@@ -111,7 +113,7 @@
     "games": {
       "eyebrow": "Oʻyinlar laboratoriyasi",
       "title": "**Tishlab oladigan** oʻyinlar.",
-      "body": "Toʻqqizta kazual va arkada oʻyini. Har bir mijoz loyihasiga olib keladigan mahoratimizni charxlash uchun ularni oʻzimiz yaratganmiz.",
+      "body": "Oʻn bitta kazual va arkada oʻyini. Har bir mijoz loyihasiga olib keladigan mahoratimizni charxlash uchun ularni oʻzimiz yaratganmiz.",
       "all": "Barcha oʻyinlar",
       "also": "Toʻdada yana:"
     },
@@ -244,12 +246,12 @@
   },
   "work": {
     "meta": {
-      "title": "Ishlar · 15 ta Android ilova va oʻyin · AngryKitten",
-      "description": "AngryKitten Google Playʼga chiqargan hamma narsa: UyBek, Pulchi va Nerva kabi real ilovalar hamda toʻqqizta kazual va arkada oʻyinlari."
+      "title": "Ishlar · 17 ta ilova va oʻyin · AngryKitten",
+      "description": "AngryKitten yaratgan barcha ilova va oʻyinlar: 12 tasi Google Playʼda, beshtasi tayyor va chiqishini kutmoqda."
     },
     "eyebrow": "Ishlar · {total} ta loyiha",
-    "title": "Oʻn beshta ilova. Bitta juda **injiq** mushukcha.",
-    "body": "Google Playʼga chiqargan hamma narsamiz, yana hali tandirda pishayotgan uchtasi. Avval real mahsulotlar, keyin oʻyinlar.",
+    "title": "Oʻn yettita ilova. Bitta juda **injiq** mushukcha.",
+    "body": "Oʻn ikkitasi Google Playʼda, beshtasi tayyor va chiqishini kutmoqda. Avval real mahsulotlar, keyin oʻyinlar.",
     "pillApps": "Ilovalar · {n}",
     "pillGames": "Oʻyinlar · {n}",
     "hoverHint": "Keysni koʻrish →",
@@ -264,9 +266,9 @@
       "soon": "Tez kunda"
     },
     "resultsLive": "{n} ta loyiha koʻrsatilmoqda",
-    "cta": "Sizning ilovangiz **oʻn oltinchi** boʻlishi mumkin.",
+    "cta": "Sizning ilovangiz **oʻn sakkizinchi** boʻlishi mumkin.",
     "ctaButton": "Loyiha boshlash",
-    "iconsLabel": "Barcha faol ilovalar"
+    "iconsLabel": "Barcha ilovalarimiz"
   },
   "caseStudy": {
     "breadcrumb": "Ishlar",
@@ -290,6 +292,7 @@
     "screensLabel": "02 · Ekranlar",
     "screensTitle": "**Yaqinroqdan** nazar.",
     "outcomeTitle": "**Google Playʼda** mavjud.",
+    "outcomeTitleFinished": "Tayyor. **Hali Google Playʼda emas.**",
     "statsNote": "Haqiqiy raqamlar tasdiqlanguncha vaqtinchalik qiymatlar. Uchta halol koʻrsatkich oʻnta mavhum koʻrsatkichdan yaxshiroq.",
     "statLabels": {
       "installs": "Google Playʼdagi yuklab olishlar",
@@ -379,7 +382,7 @@
     "title": "Kichik studiya. **Yomon ilovalarga** toqatimiz yoʻq.",
     "body": "AngryKitten Toshkentdagi mustaqil Android studiyasi. Oʻz ilova va oʻyinlarimizni yaratamiz, mijozlar uchun ham xuddi shunday eʼtibor bilan ilovalar quramiz.",
     "facts": {
-      "live": "{n} ta faol ilova",
+      "live": "{n} ta ilova yaratilgan",
       "games": "{n} ta oʻyin",
       "city": "Toshkent, UZ",
       "languages": "EN · UZ · RU",
@@ -389,7 +392,7 @@
       "live": "Google Playʼdagi faol ilova va oʻyinlar",
       "games": "oʻzimiz yaratgan oʻyinlar",
       "languages": "til: EN · UZ · RU",
-      "coming": "tandirdagi yangi ilovalar"
+      "more": "yana tayyor: internetda yoki chiqishini kutmoqda"
     },
     "story": {
       "eyebrow": "Bizning hikoya",
@@ -401,7 +404,8 @@
     },
     "team": {
       "eyebrow": "Bizning toʻda",
-      "title": "**Tirnoqlar** ortidagi odamlar."
+      "title": "**Tirnoqlar** ortidagi odamlar.",
+      "cta": "Jamoa bilan tanishing"
     },
     "values": {
       "eyebrow": "Qanday fikrlaymiz",
@@ -426,6 +430,17 @@
       "body": "Toshkentdagi Android dasturchilar va dizaynerlardan xabar olishdan doim xursandmiz.",
       "cta": "Salom yozing"
     }
+  },
+  "team": {
+    "meta": {
+      "title": "Jamoa · AngryKitten ortidagi olti kishi",
+      "description": "AngryKitten Toshkentdagi olti kishilik jamoa: hammuassislar Akbarshoh Ismatov, Umid Bozorov va Ramazon Norboyev, dasturchilar Laziza Xolmatova, Shirin Xolmurodova va Farangiz Raxmonova."
+    },
+    "eyebrow": "Jamoa",
+    "title": "Olti mushukcha. Bitta **toʻda.**",
+    "body": "Har bir ilovani oʻzimiz loyihalaymiz, yaratamiz va qoʻllab-quvvatlaymiz. Toshkentda ishlaymiz.",
+    "founders": "Hammuassislar",
+    "developers": "Dasturchilar"
   },
   "contactPage": {
     "meta": {
@@ -507,7 +522,7 @@
     "shortLabel": "Qisqa versiya",
     "longLabel": "Toʻliq versiya",
     "shortVersion": "Toshkentdagi mustaqil ilovalar studiyasi: quvnoq Android oʻyinlari va chindan foydali ilovalar yaratadi.",
-    "longVersion": "AngryKitten Toshkentda (Oʻzbekiston) joylashgan mustaqil ilovalar studiyasi. Jamoa Android oʻyinlari va kundalik ilovalarni loyihalaydi va yaratadi: UzWordle, Catris va SudoKitten kabi soʻz va mantiq oʻyinlaridan tortib Pulchi, Nerva va UyBek kabi vositalargacha. Google Playʼdagi 12 ta oʻz ilovasidan tashqari (yana 3 tasi yoʻlda) AngryKitten boshqa kompaniyalar uchun mobil ilovalar, oʻyinlar va veb-saytlar yaratadi.",
+    "longVersion": "AngryKitten Toshkentda (Oʻzbekiston) joylashgan mustaqil ilovalar studiyasi. Jamoa Android oʻyinlari va kundalik ilovalarni loyihalaydi va yaratadi: UzWordle, Catris va SudoKitten kabi soʻz va mantiq oʻyinlaridan tortib Pulchi, Nerva va UyBek kabi vositalargacha. Google Playʼdagi 12 ta oʻz ilovasidan tashqari (yana 5 tasi tayyor) AngryKitten boshqa kompaniyalar uchun mobil ilovalar, oʻyinlar va veb-saytlar yaratadi.",
     "copyShort": "Qisqasini nusxalash",
     "copyLong": "Toʻliqini nusxalash",
     "copied": "Nusxalandi",
@@ -527,11 +542,11 @@
       },
       {
         "label": "Jamoa",
-        "value": "[Soni] kishi"
+        "value": "6 kishi"
       },
       {
-        "label": "Google Playʼdagi ilovalar",
-        "value": "{live} ta faol · {coming} ta tez kunda"
+        "label": "Ilovalar",
+        "value": "Google Playʼda {live} ta · yana {more} ta tayyor"
       },
       {
         "label": "Yuklab olishlar",
@@ -637,7 +652,7 @@
     ],
     "appsEyebrow": "Ilova materiallari",
     "appsTitle": "Ilovalarimiz, **ishlatishga tayyor.**",
-    "appsBody": "Har bir ilova uchun ikonkalar, doʻkon bannerlari va skrinshotlar. 13–15-ilovalar chiqqanda qoʻshiladi.",
+    "appsBody": "Har bir ilova uchun ikonkalar, bannerlar va skrinshotlar.",
     "appsZip": "Barcha ilova materiallari · ZIP",
     "appContents": "Ikonka · Banner · 3 ta skrinshot",
     "appDownload": "Yuklab olish",

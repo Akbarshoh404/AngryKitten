@@ -1,12 +1,12 @@
 # AngryKitten studio website
 
 Production site for **AngryKitten**, an independent app studio from Tashkent: 12 Android apps and
-games live on Google Play, 3 more coming, plus client work (apps, games, websites).
+games live on Google Play, 5 more built and waiting for release, plus client work (apps, games, websites).
 
 - **Stack:** Astro 6 · TypeScript (strict) · Tailwind CSS 4 · a few React islands · Motion · Cloudflare
 - **Design source:** Figma file `WH6iV3GR9tqWfBb7Xn15lr` (AngryKitten — Studio Website v2)
 - **Languages:** English at `/`, Uzbek at `/uz/`, Russian at `/ru/`
-- **Production URL:** https://angrykitten.uz        and https://angry-kitten.uz
+- **Production URL:** https://angrykitten.uz and https://angry-kitten.uz
 
 ---
 
@@ -56,7 +56,7 @@ src/
   assets/             # images (optimised at build time)
     apps/<slug>/        icon.png, banner.jpg, shot-1..3.jpg
     brand/              cat mark, sticker, press logos
-    team/               portraits (4:5)
+    team/               kittens and photos (9:8)
   components/
     ui/                 Button, Tag, Chip, Phone, PhoneCarousel, MoodToggle, Sticker…
     cards/              ProjectCard, ServiceCard, TeamCard, ContactMethod, Testimonial…
@@ -106,8 +106,9 @@ Figma variables change, update this file.
 4. `npm run dev`. The app appears on Work (with filter counts), gets a case study at
    `/work/<slug>` in all three languages, a privacy page, an OG image and a Press kit pack.
 
-To turn a "coming soon" placeholder (`app-13.md`…`app-15.md`) into a real app, rename the file to
-the app's slug, set `status: live`, add `packageId` and the images.
+`status`: `live` needs a `packageId` (Google Play); `finished` is built but not
+published yet; `coming` shows a dashed card. When a finished app is released, set `status: live` and add
+its `packageId`. `platform` is the text shown in the project facts.
 
 ### Add or update a team member
 
@@ -115,12 +116,16 @@ Edit or add `src/content/team/NN-name.yaml`:
 
 ```yaml
 order: 1
-name: Jane Doe
-photo: ../../assets/team/jane.jpg # 4:5 portrait; leave out to show the cat placeholder
+coat: ../../assets/team/ginger.png # the kitten: ginger, smoke, midnight, cream, cocoa, silver
+tone: gold # colour behind it: gold, night, mint, tabby, peach, rose
+founder: true # leave out for developers
+photo: ../../assets/team/jane.jpg # optional 9:8 photo, replaces the kitten
 telegram: https://t.me/janedoe # optional
 linkedin: https://www.linkedin.com/in/janedoe # optional
 text:
-  en: { badge: Design, jobTitle: Product designer }
+  en: { name: Jane Doe, jobTitle: Developer }
+  ru: { name: Джейн Доу, jobTitle: Разработчик }
+  uz: { jobTitle: Dasturchi }
 ```
 
 ### Translate (Uzbek and Russian)
@@ -285,13 +290,12 @@ requests per minute per IP).
 
 Placeholders are written in `[brackets]` so they're easy to find (search the repo for `[`):
 
-- Team: `[Name Surname]`, roles and 4:5 photos (`src/content/team/`, `src/assets/team/`)
+- Team: links, and 9:8 photos of Laziza and Farangiz (`src/content/team/`, `src/assets/team/`)
 - `[@angrykitten]` Telegram handle and `[+998 __ ___ __ __]` phone (`site.json`)
 - Studio street address (currently "Tashkent, Uzbekistan")
 - `[two working days]` client reply time, `[24 hours]` press reply time
-- `[Year]` founded, `[Number]` team size, `[Total installs]` (press fact sheet)
+- `[Year]` founded, `[Total installs]` (press fact sheet)
 - Testimonials: real quotes only (placeholder cards are dashed)
-- Apps 13–15: names, type and assets (`src/content/apps/app-13.md`…)
 - Native review of the AI-drafted Uzbek and Russian translations (`src/i18n/uz.json`, `ru.json`, content `text.uz/ru`)
 - Social links: Telegram, Instagram, LinkedIn (`site.json`)
 - FAQ answers: 4 of 5 are `[Answer needed]`; the iOS one needs confirming (`src/content/faqs/`)

@@ -1,0 +1,15 @@
+# Card picture: the photo (9:8). Without it the kitten is shown. Links: telegram, linkedin.
+order: 2
+coat: ../../assets/team/smoke.png
+photo: ../../assets/team/umid.jpg
+tone: night
+founder: true
+text:
+  en:
+    name: 'Umid Bozorov'
+    jobTitle: 'Co-founder'
+  uz:
+    jobTitle: 'Hammuassis'
+  ru:
+    name: 'Умид Бозоров'
+    jobTitle: 'Сооснователь'

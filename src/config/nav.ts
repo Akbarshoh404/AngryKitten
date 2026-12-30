@@ -7,6 +7,7 @@ export const mainNav: NavItem[] = [
   { key: 'nav.work', href: '/work' },
   { key: 'nav.services', href: '/services' },
   { key: 'nav.studio', href: '/studio' },
+  { key: 'nav.team', href: '/team' },
   { key: 'nav.contact', href: '/contact' },
 ];
 

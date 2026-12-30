@@ -1,7 +1,7 @@
 ---
 /**
  * Home hero — Figma 7:4 (desktop) / 15:2 (mobile). Play mode (games) and Work mode (client apps).
- * Both moods are server-rendered; the inactive one is `hidden` (its images don't load until needed).
+ * Work shows first. Both moods are server-rendered; the inactive one is `hidden` (its images don't load until needed).
  * A small script swaps them: copy crossfades, phones spring in (CSS), the choice is saved in
  * localStorage ("ak-mood") and pre-selects Games/Apps on the Work page.
  * Desktop: phones float (±6px, 4s) and follow the mouse. Reduced motion: instant swap, no float/parallax.
@@ -25,7 +25,7 @@ const d = dict.home.hero;
 type MoodKey = 'play' | 'work';
 const moods: Record<MoodKey, { slugs: [string, string, string]; filter: string }> = {
   play: { slugs: ['catris', 'cipher', 'catloop'], filter: 'games' },
-  work: { slugs: ['pulchi', 'uybek', 'nerva'], filter: 'apps' },
+  work: { slugs: ['trivela', 'pulchi', 'storepass'], filter: 'apps' },
 };
 // Phone poses in the 580 × 700 hero-art frame: centre x/y, width, rotation, parallax depth.
 // Based on Figma, fanned less so the phones overlap less and the screens stay readable.
@@ -55,15 +55,15 @@ const data = await Promise.all(
   data-hero
   class="flex min-h-svh items-center pt-(--nav-h)"
   data-home-hero
-  data-mood="play"
+  data-mood="work"
 >
   <div class="ak-hero">
     <div class="ak-hero__copy">
-      <MoodToggle labels={dict.home.mood} />
+      <MoodToggle labels={dict.home.mood} value="work" />
       <div class="ak-hero__texts" aria-live="polite">
         {data.map((m) => (
-          <div class="ak-hero__text" data-for={m.key} hidden={m.key !== 'play'}>
-            {m.key === 'play' ? (
+          <div class="ak-hero__text" data-for={m.key} hidden={m.key !== 'work'}>
+            {m.key === 'work' ? (
               <h1 class="ak-hero__title">
                 <span class="ak-hero__line1">{m.copy.line1}</span> <span>{m.copy.line2}</span>
               </h1>
@@ -84,7 +84,7 @@ const data = await Promise.all(
             variant="light"
             arrow={false}
             data-for={m.key}
-            hidden={m.key !== 'play'}
+            hidden={m.key !== 'work'}
           >
             {m.copy.secondary}
           </Button>
@@ -94,7 +94,7 @@ const data = await Promise.all(
 
     <div class="ak-hero__art" data-hero-art>
       {data.map((m) => (
-        <div class="ak-hero__set" data-for={m.key} hidden={m.key !== 'play'} role="img" aria-label={m.label}>
+        <div class="ak-hero__set" data-for={m.key} hidden={m.key !== 'work'} role="img" aria-label={m.label}>
           {m.phones.map((shot, i) => {
             const pose = poses[i]!;
             return (
@@ -109,7 +109,7 @@ const data = await Promise.all(
                     width="100%"
                     widths={[280, 420, 560]}
                     sizes="(min-width: 1024px) 280px, 30vw"
-                    loading={m.key === 'play' && i === 1 ? 'eager' : 'lazy'}
+                    loading={m.key === 'work' && i === 1 ? 'eager' : 'lazy'}
                   />
                 </div>
               </div>
@@ -136,20 +136,20 @@ const data = await Promise.all(
   (function () {
     try {
       const mood = localStorage.getItem('ak-mood');
-      if (mood !== 'work') return;
+      if (mood !== 'play') return;
       const hero = document.querySelector('[data-home-hero]');
       if (!hero) return;
-      hero.setAttribute('data-mood', 'work');
+      hero.setAttribute('data-mood', 'play');
       hero.querySelectorAll('[data-for]').forEach(function (el) {
-        el.hidden = el.getAttribute('data-for') !== 'work';
+        el.hidden = el.getAttribute('data-for') !== 'play';
       });
       const toggle = hero.querySelector('[data-mood-toggle]');
-      toggle.setAttribute('data-value', 'work');
+      toggle.setAttribute('data-value', 'play');
       toggle.querySelectorAll('[data-mood-option]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-mood-option') === 'work'));
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-mood-option') === 'play'));
       });
     } catch {
-      /* storage unavailable: keep Play mode */
+      /* storage unavailable: keep Work mode */
     }
   })();
 </script>

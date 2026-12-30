@@ -21,7 +21,7 @@
     "ru": "[24 часов]"
   },
   "founded": "[Year]",
-  "teamSize": "[Number]",
+  "teamSize": "6",
   "installs": "[Total installs]",
   "googlePlay": "https://play.google.com/store/apps/developer?id=AngryKitten&gl=UZ",
   "socials": {

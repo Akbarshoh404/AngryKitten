@@ -1,0 +1,15 @@
+# Card picture: the photo (9:8). Without it the kitten is shown. Links: telegram, linkedin.
+order: 3
+coat: ../../assets/team/midnight.png
+photo: ../../assets/team/ramazon.jpg
+tone: mint
+founder: true
+text:
+  en:
+    name: 'Ramazon Norboyev'
+    jobTitle: 'Co-founder'
+  uz:
+    jobTitle: 'Hammuassis'
+  ru:
+    name: 'Рамазон Норбоев'
+    jobTitle: 'Сооснователь'

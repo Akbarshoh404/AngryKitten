@@ -1,0 +1,118 @@
+---
+/** Team: three co-founders on the orange first screen, three developers below. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import TeamCard from '../../components/cards/TeamCard.astro';
+import { getTeam, localized } from '../../lib/content';
+import { highlight } from '../../lib/text';
+import { getDict, localeStaticPaths, localizePath, type Locale } from '../../i18n/utils';
+
+export const getStaticPaths = localeStaticPaths;
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const dict = getDict(locale);
+const d = dict.team;
+const careers = dict.studio.careers;
+const team = await getTeam();
+const founders = team.filter((m) => m.data.founder);
+const developers = team.filter((m) => !m.data.founder);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AngryKitten',
+  url: Astro.site?.href,
+  founder: founders.map((m) => ({ '@type': 'Person', name: localized(m.data.text, locale).name })),
+  employee: developers.map((m) => ({
+    '@type': 'Person',
+    name: localized(m.data.text, locale).name,
+    jobTitle: localized(m.data.text, locale).jobTitle,
+  })),
+};
+---
+
+<PageLayout
+  locale={locale}
+  title={d.meta.title}
+  description={d.meta.description}
+  ogImage="/og/team.png"
+  theme="tangerine"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <section data-theme="tangerine" data-hero class="ak-tm-hero">
+    <div class="container-page flex flex-col gap-10">
+      <div class="ak-tm-hero__text">
+        <h1 class="text-display-xl" set:html={highlight(d.title)} />
+        <p class="text-body-l">{d.body}</p>
+      </div>
+      <div>
+        <h2 class="text-h3 mb-5">{d.founders}</h2>
+        <ul class="ak-tm-grid">
+          {founders.map((m) => (
+            <li>
+              <TeamCard member={m} locale={locale} loading="eager" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y" aria-labelledby="developers-title">
+    <div class="container-page">
+      <h2 id="developers-title" class="text-h3 mb-5">
+        {d.developers}
+      </h2>
+      <ul class="ak-tm-grid">
+        {developers.map((m) => (
+          <li>
+            <TeamCard member={m} locale={locale} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-tint py-16" aria-labelledby="careers-title">
+    <div class="container-page flex flex-wrap items-center justify-between gap-6">
+      <div class="flex flex-col gap-2">
+        <h2 id="careers-title" class="text-h1">
+          {careers.title}
+        </h2>
+        <p class="text-body-l max-w-xl">{careers.body}</p>
+      </div>
+      <Button href={localizePath('/contact#start', locale)} size="M">
+        {careers.cta}
+      </Button>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  @layer components {
+    .ak-tm-hero {
+      padding-top: calc(var(--nav-h) + 40px);
+      padding-bottom: 72px;
+    }
+    .ak-tm-hero__text {
+      display: grid;
+      gap: 20px;
+      align-items: end;
+    }
+    @media (min-width: 1024px) {
+      .ak-tm-hero__text {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+        gap: 48px;
+      }
+    }
+    .ak-tm-grid {
+      display: grid;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .ak-tm-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

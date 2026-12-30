@@ -3,7 +3,7 @@ name: 'Spinject'
 type: game
 genre: arcade
 status: live
-order: 6
+order: 9
 featured: false
 showcase: true
 mood: play

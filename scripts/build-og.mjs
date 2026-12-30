@@ -136,6 +136,7 @@ const pages = {
   work: { eyebrow: 'Work', heading: en.work.title },
   services: { eyebrow: en.servicesPage.eyebrow, heading: en.servicesPage.title },
   studio: { eyebrow: en.studio.eyebrow, heading: en.studio.title },
+  team: { eyebrow: en.team.eyebrow, heading: en.team.title },
   contact: { eyebrow: en.contactPage.eyebrow, heading: en.contactPage.title },
   press: { eyebrow: en.press.eyebrow, heading: en.press.title },
   privacy: { eyebrow: 'Legal', heading: 'Privacy **policies.**' },
@@ -146,7 +147,7 @@ let apps = 0;
 for (const file of await readdir('src/content/apps')) {
   const src = await readFile(`src/content/apps/${file}`, 'utf8');
   const fm = parse(src.split('---')[1]);
-  if (fm.status !== 'live') continue;
+  if (fm.status === 'coming') continue;
   const slug = file.replace(/\.md$/, '');
   const icon = await dataUri(`src/assets/apps/${slug}/icon.png`, 220).catch(() => undefined);
   await render(

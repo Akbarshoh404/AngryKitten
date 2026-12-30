@@ -22,6 +22,7 @@
     "work": "Work",
     "services": "Services",
     "studio": "Studio",
+    "team": "Team",
     "contact": "Contact",
     "cta": "Start a project"
   },
@@ -61,6 +62,7 @@
     "googlePlay": "Google Play",
     "live": "Live",
     "liveOnPlay": "Live on Google Play",
+    "finished": "Finished, not on Google Play yet",
     "android": "Android",
     "featured": "Featured",
     "platform": "Platform",
@@ -90,7 +92,7 @@
         "line1": "Apps that",
         "line2": "do the job.",
         "body": "We design, build and launch Android apps for clients, from first sketch to Google Play.",
-        "secondary": "See client work"
+        "secondary": "See our apps"
       },
       "primary": "Start a project",
       "phonesAlt": "Screens from {apps}",
@@ -98,7 +100,7 @@
     },
     "shelf": {
       "eyebrow": "Shipped by the kitten · {total} apps",
-      "meta": "{live} live · {coming} coming soon",
+      "meta": "{live} on Google Play · {more} more built",
       "label": "All our apps"
     },
     "work": {
@@ -110,7 +112,7 @@
     "games": {
       "eyebrow": "Games lab",
       "title": "Games that **bite back.**",
-      "body": "Nine casual and arcade games, built in-house to sharpen the craft we bring to every client project.",
+      "body": "Eleven casual and arcade games, built in-house to sharpen the craft we bring to every client project.",
       "all": "All games",
       "also": "Also in the litter:"
     },
@@ -243,12 +245,12 @@
   },
   "work": {
     "meta": {
-      "title": "Work · 15 Android apps and games · AngryKitten",
-      "description": "Everything AngryKitten has shipped to Google Play: real-world apps like UyBek, Pulchi and Nerva, plus nine casual and arcade games."
+      "title": "Work · 17 apps and games · AngryKitten",
+      "description": "Every app and game AngryKitten has built: 12 on Google Play and five finished ones waiting for release."
     },
     "eyebrow": "Work · {total} projects",
-    "title": "Fifteen apps. One very **picky** kitten.",
-    "body": "Everything we've shipped to Google Play, plus three that are still in the oven. Real-world products first, games after.",
+    "title": "Seventeen apps. One very **picky** kitten.",
+    "body": "Twelve are on Google Play, and five are finished and waiting for release. Real-world products first, games after.",
     "pillApps": "Apps · {n}",
     "pillGames": "Games · {n}",
     "hoverHint": "View case study →",
@@ -263,9 +265,9 @@
       "soon": "Coming soon"
     },
     "resultsLive": "Showing {n} projects",
-    "cta": "Your app could be number **sixteen.**",
+    "cta": "Your app could be number **eighteen.**",
     "ctaButton": "Start a project",
-    "iconsLabel": "All live apps"
+    "iconsLabel": "All our apps"
   },
   "caseStudy": {
     "breadcrumb": "Work",
@@ -289,6 +291,7 @@
     "screensLabel": "02 · Screens",
     "screensTitle": "A closer **look.**",
     "outcomeTitle": "Live on **Google Play.**",
+    "outcomeTitleFinished": "Finished. **Not on Google Play yet.**",
     "statsNote": "Placeholders until real numbers are confirmed. Three honest metrics beat ten vague ones.",
     "statLabels": {
       "installs": "installs on Google Play",
@@ -378,7 +381,7 @@
     "title": "Small studio. Short fuse for **bad apps.**",
     "body": "AngryKitten is an independent Android studio in Tashkent. We make our own apps and games, and we build apps for clients with the same care.",
     "facts": {
-      "live": "{n} apps live",
+      "live": "{n} apps built",
       "games": "{n} games",
       "city": "Tashkent, UZ",
       "languages": "EN · UZ · RU",
@@ -388,7 +391,7 @@
       "live": "apps and games live on Google Play",
       "games": "games built in-house",
       "languages": "languages: EN · UZ · RU",
-      "coming": "new apps in the oven"
+      "more": "more built, waiting for release"
     },
     "story": {
       "eyebrow": "Our story",
@@ -400,7 +403,8 @@
     },
     "team": {
       "eyebrow": "The litter",
-      "title": "The people behind the **claws.**"
+      "title": "The people behind the **claws.**",
+      "cta": "Meet the team"
     },
     "values": {
       "eyebrow": "How we think",
@@ -425,6 +429,17 @@
       "body": "We're always happy to hear from Android developers and designers in Tashkent.",
       "cta": "Say hello"
     }
+  },
+  "team": {
+    "meta": {
+      "title": "Team · Six people behind AngryKitten",
+      "description": "AngryKitten is six people in Tashkent: co-founders Akbarshoh Ismatov, Umid Bozorov and Ramazon Norboyev, and developers Laziza Xolmatova, Shirin Xolmurodova and Farangiz Raxmonova."
+    },
+    "eyebrow": "The team",
+    "title": "Six kittens. One **litter.**",
+    "body": "We design, build and look after every app ourselves, in Tashkent.",
+    "founders": "Co-founders",
+    "developers": "Developers"
   },
   "contactPage": {
     "meta": {
@@ -506,7 +521,7 @@
     "shortLabel": "Short version",
     "longLabel": "Long version",
     "shortVersion": "Independent app studio from Tashkent making playful Android games and genuinely useful apps.",
-    "longVersion": "AngryKitten is an independent app studio based in Tashkent, Uzbekistan. The team designs and builds Android games and everyday apps, from word and logic games like UzWordle, Catris and SudoKitten to tools like Pulchi, Nerva and UyBek. Alongside its own catalogue of 12 apps on Google Play, with 3 more on the way, AngryKitten builds mobile apps, games and websites for other companies.",
+    "longVersion": "AngryKitten is an independent app studio based in Tashkent, Uzbekistan. The team designs and builds Android games and everyday apps, from word and logic games like UzWordle, Catris and SudoKitten to tools like Pulchi, Nerva and UyBek. Alongside its own catalogue of 12 apps on Google Play, with 5 more built, AngryKitten builds mobile apps, games and websites for other companies.",
     "copyShort": "Copy short",
     "copyLong": "Copy long",
     "copied": "Copied to clipboard",
@@ -526,11 +541,11 @@
       },
       {
         "label": "Team",
-        "value": "[Number] people"
+        "value": "6 people"
       },
       {
-        "label": "Apps on Google Play",
-        "value": "{live} live · {coming} coming"
+        "label": "Our apps",
+        "value": "{live} on Google Play · {more} more built"
       },
       {
         "label": "Downloads",
@@ -636,7 +651,7 @@
     ],
     "appsEyebrow": "App assets",
     "appsTitle": "Our apps, **ready to drop in.**",
-    "appsBody": "Icons, store banners and screenshots for every app. Apps 13 to 15 are added at launch.",
+    "appsBody": "Icons, banners and screenshots for every app.",
     "appsZip": "All app assets · ZIP",
     "appContents": "Icon · Banner · 3 shots",
     "appDownload": "Download",

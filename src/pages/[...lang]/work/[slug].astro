@@ -13,7 +13,7 @@ import Phone from '../../../components/ui/Phone.astro';
 import Stat from '../../../components/ui/Stat.astro';
 import Testimonial from '../../../components/cards/Testimonial.astro';
 import PhoneCarousel from '../../../components/ui/PhoneCarousel.astro';
-import { getApps, localized, playUrl, type App } from '../../../lib/content';
+import { getApps, isBuilt, isOnPlay, localized, playUrl, statusKey, type App } from '../../../lib/content';
 import { appAssets } from '../../../lib/appAssets';
 import { isDraft, withoutNote } from '../../../lib/draft';
 import { highlight } from '../../../lib/text';
@@ -28,9 +28,9 @@ import {
 } from '../../../i18n/utils';
 
 export async function getStaticPaths() {
-  const live = (await getCollection('apps')).filter((a) => a.data.status === 'live');
+  const built = (await getCollection('apps')).filter(isBuilt);
   return locales.flatMap((locale) =>
-    live.map((app) => ({
+    built.map((app) => ({
       params: { lang: locale === defaultLocale ? undefined : locale, slug: app.id },
       props: { locale, app },
     })),
@@ -47,8 +47,8 @@ const study = text.caseStudy;
 const assets = appAssets(app.id);
 const { Content } = await render(app);
 
-const live = (await getApps()).filter((a) => a.data.status === 'live');
-const next = live[(live.findIndex((a) => a.id === app.id) + 1) % live.length]!;
+const built = (await getApps()).filter(isBuilt);
+const next = built[(built.findIndex((a) => a.id === app.id) + 1) % built.length]!;
 const nextText = localized(next.data.text, locale);
 const nextIcon = appAssets(next.id).icon;
 
@@ -57,22 +57,23 @@ const shots = assets.screenshots.map((src, i) => ({
   alt: t('common.screenshotOf', { app: app.data.name, n: i + 1 }),
 }));
 const typeLabel = app.data.type === 'game' ? t('common.game') : t('common.app');
-const tags = study?.tags ?? [text.meta.split(' · ')[0]!, typeLabel, t('common.android')];
+const tags = study?.tags ?? [text.meta.split(' · ')[0]!, typeLabel, app.data.platform];
 const store = app.data.packageId ? playUrl(app.data.packageId) : undefined;
+const outcomeTitle = isOnPlay(app) ? cs.outcomeTitle : cs.outcomeTitleFinished;
 const languages = app.data.languages.length
   ? app.data.languages.map((l) => l.toUpperCase()).join(' · ')
   : undefined;
 
 const facts = [
   { label: cs.facts.category, value: study?.category ?? text.meta.split(' · ')[0] },
-  { label: cs.facts.platform, value: t('common.android') },
+  { label: cs.facts.platform, value: app.data.platform },
   { label: cs.facts.role, value: study?.role ?? cs.defaultRole },
   study?.keyFeatures || text.built
     ? { label: cs.facts.features, value: study?.keyFeatures ?? text.built }
     : languages
       ? { label: cs.facts.languages, value: languages }
       : undefined,
-  { label: cs.facts.status, value: t('common.liveOnPlay') },
+  { label: cs.facts.status, value: t(statusKey(app)) },
 ].filter((f): f is { label: string; value: string } => Boolean(f?.value));
 
 const allStats = study?.stats ?? [
@@ -92,12 +93,12 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: app.data.name,
   description: text.description,
-  operatingSystem: 'Android',
+  operatingSystem: app.data.platform.replaceAll(' · ', ', '),
   applicationCategory: app.data.playCategory === 'Business' ? 'FinanceApplication' : category[app.data.type],
   url: new URL(localizePath(`/work/${app.id}`, locale), Astro.site).href,
   ...(store ? { downloadUrl: store, installUrl: store } : {}),
   ...(assets.icon ? { image: new URL(`/og/work-${app.id}.png`, Astro.site).href } : {}),
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  ...(store ? { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}),
   author: { '@type': 'Organization', name: 'AngryKitten', url: Astro.site?.href },
   inLanguage: app.data.languages.length ? app.data.languages : undefined,
 };
@@ -214,13 +215,15 @@ const appSchema = {
         ) : (
           <>
             <p class="text-body-l">{text.description}</p>
-            <details class="ak-cs-more">
-              <summary class="text-label-l">{cs.readMore}</summary>
-              <p class="text-eyebrow text-fg-2 mt-6">{cs.fromPlay}</p>
-              <div class="ak-prose mt-3">
-                <Content />
-              </div>
-            </details>
+            {store && (
+              <details class="ak-cs-more">
+                <summary class="text-label-l">{cs.readMore}</summary>
+                <p class="text-eyebrow text-fg-2 mt-6">{cs.fromPlay}</p>
+                <div class="ak-prose mt-3">
+                  <Content />
+                </div>
+              </details>
+            )}
           </>
         )}
       </div>
@@ -268,7 +271,7 @@ const appSchema = {
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div class="flex flex-col gap-4">
           <p class="text-eyebrow text-fg-accent">{cs.outcomeLabel}</p>
-          <h2 id="cs-outcome" class="text-h1" set:html={highlight(study?.outcomeTitle ?? cs.outcomeTitle)} />
+          <h2 id="cs-outcome" class="text-h1" set:html={highlight(study?.outcomeTitle ?? outcomeTitle)} />
         </div>
       </div>
       {stats.length > 0 && (

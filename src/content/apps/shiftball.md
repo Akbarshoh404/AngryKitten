@@ -3,7 +3,7 @@ name: 'ShiftBall'
 type: game
 genre: arcade
 status: live
-order: 8
+order: 11
 featured: false
 mood: play
 hasCaseStudy: false

@@ -5,7 +5,7 @@
  * No framework: a few lines of script set CSS variables.
  */
 import { Image } from 'astro:assets';
-import { getApps } from '../../../lib/content';
+import { getApps, isBuilt } from '../../../lib/content';
 import { appAssets } from '../../../lib/appAssets';
 import { highlight } from '../../../lib/text';
 import { fill, getDict, localizePath, type Locale } from '../../../i18n/utils';
@@ -14,9 +14,9 @@ type Props = { locale: Locale };
 const { locale } = Astro.props;
 const d = getDict(locale).work;
 const apps = await getApps();
-const live = apps.filter((a) => a.data.status === 'live');
-const countApps = live.filter((a) => a.data.type === 'app').length;
-const countGames = live.filter((a) => a.data.type === 'game').length;
+const built = apps.filter(isBuilt);
+const countApps = built.filter((a) => a.data.type === 'app').length;
+const countGames = built.filter((a) => a.data.type === 'game').length;
 const banners = ['catris', 'pulchi', 'uybek']
   .map((slug) => ({ slug, img: appAssets(slug).banner }))
   .filter((b): b is { slug: string; img: NonNullable<typeof b.img> } => Boolean(b.img));
@@ -65,7 +65,7 @@ const poses = [
 
   <div class="container-page">
     <ul class="ak-work-icons" aria-label={d.iconsLabel}>
-      {live.map((app, i) => {
+      {built.map((app, i) => {
         const icon = appAssets(app.id).icon;
         return icon ? (
           <li style={`--tilt:${((i % 3) - 1) * 4}deg`}>
@@ -213,13 +213,19 @@ const poses = [
     }
     @media (min-width: 1280px) {
       .ak-work-icons {
+        display: grid;
+        grid-template-columns: repeat(10, 76px);
         justify-content: space-between;
+        row-gap: 22px;
         overflow: visible;
+      }
+      .ak-work-icons a {
+        width: 76px;
       }
     }
     .ak-work-icons a {
       display: block;
-      width: clamp(64px, 6.5vw, 92px);
+      width: clamp(64px, 6.5vw, 76px);
       aspect-ratio: 1;
       overflow: hidden;
       border: 3px solid var(--color-ink);

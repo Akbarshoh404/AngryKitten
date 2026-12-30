@@ -3,7 +3,7 @@ name: 'SudoKitten'
 type: game
 genre: puzzle
 status: live
-order: 9
+order: 12
 featured: false
 showcase: true
 mood: play

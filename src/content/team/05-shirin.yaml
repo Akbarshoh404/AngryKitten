@@ -1,0 +1,14 @@
+# Card picture: the photo (9:8). Without it the kitten is shown. Links: telegram, linkedin.
+order: 5
+coat: ../../assets/team/cocoa.png
+photo: ../../assets/team/shirin.jpg
+tone: gold
+text:
+  en:
+    name: 'Shirin Xolmurodova'
+    jobTitle: 'Developer'
+  uz:
+    jobTitle: 'Dasturchi'
+  ru:
+    name: 'Ширин Холмуродова'
+    jobTitle: 'Разработчик'

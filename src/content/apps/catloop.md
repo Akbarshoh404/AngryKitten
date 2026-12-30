@@ -3,7 +3,7 @@ name: 'CatLoop'
 type: game
 genre: arcade
 status: live
-order: 7
+order: 10
 featured: false
 showcase: true
 mood: play

@@ -1,89 +1,72 @@
 ---
-/** Team — Figma 38:844 (Home) and 14:724 (Studio). Four team cards; scroll-snap carousel on mobile. */
+/** Studio: the six kittens in one row with their names. The full cards live on /team. */
+import { Image } from 'astro:assets';
 import SectionHeader from '../ui/SectionHeader.astro';
 import Button from '../ui/Button.astro';
-import TeamCard from '../cards/TeamCard.astro';
 import { getTeam, localized } from '../../lib/content';
-import { isDraft } from '../../lib/draft';
 import { localizePath, type Locale } from '../../i18n/utils';
 
-type Props = {
-  locale: Locale;
-  eyebrow?: string;
-  title: string;
-  body?: string;
-  /** Show the "Meet the studio" link (Home only). */
-  linkLabel?: string;
-  tone?: 'sunken' | 'base';
-};
-const { locale, eyebrow, title, body, linkLabel, tone = 'sunken' } = Astro.props;
-const team = (await getTeam()).filter((m) => !isDraft(m.data.name));
+type Props = { locale: Locale; eyebrow?: string; title: string; linkLabel: string };
+const { locale, eyebrow, title, linkLabel } = Astro.props;
+const team = await getTeam();
 ---
 
-{team.length > 0 && (
-  <section class:list={['section-y', tone === 'sunken' && 'bg-sunken']} aria-labelledby="team-title">
-    <div class="container-page flex flex-col gap-14">
-      <SectionHeader id="team-title" eyebrow={eyebrow} title={title} body={body}>
-        {linkLabel && (
-          <Button slot="action" href={localizePath('/studio', locale)} variant="secondary" size="M">
-            {linkLabel}
-          </Button>
-        )}
-      </SectionHeader>
-      <ul class="ak-team-list">
-        {team.map((m) => {
-          const text = localized(m.data.text, locale);
-          return (
-            <li>
-              <TeamCard
-                name={m.data.name}
-                jobTitle={text.jobTitle}
-                badge={text.badge}
-                photo={m.data.photo}
-                telegram={m.data.telegram}
-                linkedin={m.data.linkedin}
-                class="h-full"
-              />
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </section>
-)}
+<section class="section-y" aria-labelledby="team-title">
+  <div class="container-page flex flex-col gap-12">
+    <SectionHeader id="team-title" eyebrow={eyebrow} title={title}>
+      <Button slot="action" href={localizePath('/team', locale)} variant="secondary" size="M">
+        {linkLabel}
+      </Button>
+    </SectionHeader>
+    <ul class="ak-litter">
+      {team.map((m) => {
+        const text = localized(m.data.text, locale);
+        return (
+          <li>
+            <Image
+              src={m.data.coat}
+              alt=""
+              widths={[200, 400]}
+              sizes="(min-width: 1024px) 190px, (min-width: 640px) 28vw, 42vw"
+              class="ak-litter__kitten"
+            />
+            <h3 class="text-label-l">{text.name}</h3>
+            <p class="text-meta text-fg-2">{text.jobTitle}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
 
 <style>
   @layer components {
-    .ak-team-list {
+    .ak-litter {
       display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(240px, 72vw);
-      gap: 20px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      margin-inline: calc(var(--page-gutter) * -1);
-      padding: 0 var(--page-gutter) 16px;
-      scrollbar-width: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 20px;
+      text-align: center;
     }
-    .ak-team-list::-webkit-scrollbar {
-      display: none;
-    }
-    .ak-team-list > li {
-      scroll-snap-align: start;
-    }
-    @media (min-width: 768px) {
-      .ak-team-list {
-        grid-auto-flow: row;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        overflow: visible;
-        margin-inline: 0;
-        padding-inline: 0;
-        gap: 24px;
+    @media (min-width: 640px) {
+      .ak-litter {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
     @media (min-width: 1024px) {
-      .ak-team-list {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+      .ak-litter {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+    .ak-litter__kitten {
+      width: 100%;
+      max-width: 190px;
+      height: auto;
+      margin: 0 auto 12px;
+      transition: transform 420ms var(--ease-spring);
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .ak-litter li:hover .ak-litter__kitten {
+        transform: translateY(-6px) rotate(-5deg);
       }
     }
   }

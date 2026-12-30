@@ -1,0 +1,13 @@
+# To show a real photo: photo: ../../assets/team/farangiz.jpg (9:8). Links: telegram, linkedin.
+order: 6
+coat: ../../assets/team/silver.png
+tone: tabby
+text:
+  en:
+    name: 'Farangiz Raxmonova'
+    jobTitle: 'Developer'
+  uz:
+    jobTitle: 'Dasturchi'
+  ru:
+    name: 'Фарангиз Рахмонова'
+    jobTitle: 'Разработчик'

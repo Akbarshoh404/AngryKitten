@@ -5,7 +5,7 @@
  * Reduced motion: a plain horizontal scroller.
  */
 import { Image } from 'astro:assets';
-import { getApps } from '../../lib/content';
+import { getApps, isBuilt, isOnPlay } from '../../lib/content';
 import { appAssets } from '../../lib/appAssets';
 import { fill, getDict, localizePath, useTranslations, type Locale } from '../../i18n/utils';
 import mark from '../../assets/brand/mark.png';
@@ -15,8 +15,7 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const d = getDict(locale).home.shelf;
 const apps = await getApps();
-const live = apps.filter((a) => a.data.status === 'live');
-const coming = apps.filter((a) => a.data.status === 'coming');
+const onPlay = apps.filter(isOnPlay).length;
 ---
 
 <section class="ak-shelf bg-sunken" aria-labelledby="shelf-title">
@@ -24,7 +23,7 @@ const coming = apps.filter((a) => a.data.status === 'coming');
     <h2 id="shelf-title" class="text-eyebrow text-fg-2">
       {fill(d.eyebrow, { total: apps.length })}
     </h2>
-    <p class="text-meta text-fg-2">{fill(d.meta, { live: live.length, coming: coming.length })}</p>
+    <p class="text-meta text-fg-2">{fill(d.meta, { live: onPlay, more: apps.length - onPlay })}</p>
   </div>
   <div class="ak-shelf__viewport">
     <div class="ak-shelf__track">
@@ -35,7 +34,7 @@ const coming = apps.filter((a) => a.data.status === 'coming');
             const tilt = i % 2 === 0 ? -6 : 6;
             return (
               <li style={`--tilt:${tilt}deg`}>
-                {app.data.status === 'live' && icon ? (
+                {isBuilt(app) && icon ? (
                   <a
                     href={localizePath(`/work/${app.id}`, locale)}
                     class="ak-shelf__icon"
