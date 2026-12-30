@@ -1,0 +1,14 @@
+# Card picture: the photo (9:8). Without it the kitten is shown. Links: telegram, linkedin.
+order: 6
+coat: ../../assets/team/silver.png
+photo: ../../assets/team/navroz.jpg
+tone: tabby
+text:
+  en:
+    name: 'Navroʻz Absoatov'
+    jobTitle: 'Developer'
+  uz:
+    jobTitle: 'Dasturchi'
+  ru:
+    name: 'Навруз Абсоатов'
+    jobTitle: 'Разработчик'

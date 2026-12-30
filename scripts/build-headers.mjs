@@ -1,7 +1,7 @@
 // Runs after `astro build` (npm "postbuild"). Adds security headers to dist/client/_headers,
 // which Cloudflare serves for the static pages.
 //
-// The Content-Security-Policy allows scripts only from this site, Cloudflare Turnstile, and the
+// The Content-Security-Policy allows scripts only from this site, Cloudflare Turnstile, Cloudflare Web Analytics, and the
 // exact inline scripts Astro emitted (hashed here, so the policy follows the build automatically).
 // Inline styles stay allowed: components pass custom properties through style="--x:…" attributes.
 import { createHash } from 'node:crypto';
@@ -10,6 +10,9 @@ import { join } from 'node:path';
 
 const root = 'dist/client';
 const turnstile = 'https://challenges.cloudflare.com';
+// Cloudflare Web Analytics: Cloudflare adds its script to the pages itself.
+const counterScript = 'https://static.cloudflareinsights.com';
+const counterReport = 'https://cloudflareinsights.com';
 
 async function htmlFiles(dir) {
   const out = [];
@@ -36,11 +39,11 @@ for (const file of await htmlFiles(root)) {
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' ${turnstile} ${[...hashes].sort().join(' ')}`,
+  `script-src 'self' ${turnstile} ${counterScript} ${[...hashes].sort().join(' ')}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' ${turnstile}`,
+  `connect-src 'self' ${turnstile} ${counterReport}`,
   `frame-src ${turnstile}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",

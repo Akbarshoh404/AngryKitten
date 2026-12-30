@@ -290,7 +290,7 @@ requests per minute per IP).
 
 Placeholders are written in `[brackets]` so they're easy to find (search the repo for `[`):
 
-- Team: links, and 9:8 photos of Laziza and Farangiz (`src/content/team/`, `src/assets/team/`)
+- Team: links, and a 9:8 photo of Laziza (`src/content/team/`, `src/assets/team/`)
 - `[@angrykitten]` Telegram handle and `[+998 __ ___ __ __]` phone (`site.json`)
 - Studio street address (currently "Tashkent, Uzbekistan")
 - `[two working days]` client reply time, `[24 hours]` press reply time

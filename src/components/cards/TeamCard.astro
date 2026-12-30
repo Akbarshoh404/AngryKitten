@@ -131,6 +131,15 @@ const links = [
       letter-spacing: -0.015em;
       text-wrap: balance;
     }
+    /* Three narrow cards on a tablet: long surnames stay on one line. */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .ak-team__body {
+        padding-inline: 16px;
+      }
+      .ak-team__name {
+        font-size: 1.25rem;
+      }
+    }
     .ak-team__links {
       display: flex;
       flex-wrap: wrap;
